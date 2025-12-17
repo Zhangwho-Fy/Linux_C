@@ -4,22 +4,34 @@
 #include <string>
 #include <functional>
 
-
 namespace ThreadMoudle
 {
-    using func_t = std::function<void(std::string)>;
+    class ThreadData
+    {
+    public:
+        ThreadData(const std::string &name, pthread_mutex_t *lock) : _name(name), _lock(lock)
+        {
+        }
+
+    public:
+        std::string _name;
+        pthread_mutex_t *_lock;
+    };
+
+    using func_t = std::function<void(ThreadData *td)>;
+
     class Thread
     {
     public:
-        Thread(std::string name, func_t func)
-            : _name(name), _func(func)
+        Thread(const std::string &name, func_t func, ThreadData *td) : _name(name), _func(func), _td(td)
         {
         }
 
         void Excute()
         {
             _isrunning = true;
-            _func(_name);
+            _func(_td);
+            _isrunning = false;
         }
 
         std::string Name()
@@ -64,6 +76,7 @@ namespace ThreadMoudle
         pthread_t _tid;
         std::string _name;
         bool _isrunning;
-        func_t _func;
+        func_t _func; // 线程要执行的回调函数
+        ThreadData *_td;
     };
 }
