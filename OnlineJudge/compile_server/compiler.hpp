@@ -1,59 +1,59 @@
 #pragma once
 
-#include<iostream>
-#include<string>
-#include<unistd.h>
-#include<sys/wait.h>
-#include"../comm/util.hpp"
+#include <string>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <wait.h>
 
-//代码编译
+#include "../comm/util.hpp"
+#include "../comm/log.hpp"
 
-namespace ns_complier
+namespace ns_compiler
 {
     using namespace ns_util;
+    using namespace ns_log;
+
     class Compiler
     {
     public:
-        Compiler()
+        Compiler() {}
+        static bool Compile(const std::string &filename)
         {
-
-        }
-        ~Compiler()
-        {
-
-        }
-        //返回值：编译成功，true；否则，false
-        static bool Complie(const std::string &file_name)
-        {
-            pid_t pid=fork();
-            if(pid<0)
+            pid_t pid = fork();
+            if (pid == -1)
             {
+                LOG(ERROR)<<"创建子进程失败\n";
                 return false;
             }
-            else if(pid==0)
+            else if (pid == 0)
             {
-                //编译
-                execlp("g++","-o",PathUtil::Exe(file_name).c_str()\
-                ,PathUtil::Src(file_name).c_str(),"-std=c++11",nullptr);
-                
-                //进程替换失败
-                exit(1);
+                umask(0);
+                int _stderr = open(PathUtil::Compile_error(filename).c_str(), O_CREAT | O_WRONLY | O_TRUNC, 0644);
+                if (_stderr < 0)
+                {
+                    LOG(WARNING)<<"创建stderr文件失败\n";
+                    exit(1);
+                }
+                dup2(_stderr, 2);
+                execlp("g++", "g++", "-o", PathUtil::Exe(filename).c_str(),
+                       PathUtil::Src(filename).c_str(), "-std=c++11", nullptr);
+                LOG(ERROR)<<"启用编译器g++失败\n";
+                exit(2);
             }
             else
             {
                 waitpid(pid,nullptr,0);
-                //观测编译是否成功
-                //判定exe是否存在
-                if(FileUtil::IsFileExist(PathUtil::Exe(file_name)))
-                {
-                    return true;
-                }
-
+                if(FileUtil::IsFileExist(PathUtil::Exe(filename)))
+                    {
+                        LOG(INFO)<<PathUtil::Src(filename)<<" 编译成功\n";
+                        return true;
+                    }
+                LOG(ERROR)<<"编译失败，没有形成可执行文件\n";
+                return false;
             }
-            return false;
         }
-
-    private:
+        ~Compiler() {}
     };
-
 }
