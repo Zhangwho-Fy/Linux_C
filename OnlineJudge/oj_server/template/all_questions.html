@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线OJ-题目列表</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局重置+统一规范 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background-color: #f5f7fa;
+        }
+
+        /* 导航栏（全局统一） */
+        .container .navbar {
+            width: 100%;
+            height: 60px;
+            background-color: #2c3e50;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .container .navbar a {
+            display: inline-block;
+            width: 100px;
+            color: white;
+            font-size: 16px;
+            line-height: 60px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a i {
+            margin-right: 5px;
+        }
+
+        .container .navbar a:hover {
+            background-color: #3498db;
+            transform: scale(1.05);
+        }
+
+        .container .navbar .login {
+            float: right;
+            margin-right: 20px;
+        }
+
+        /* 题目列表区 */
+        .container .question_list {
+            padding-top: 80px;
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .container .question_list h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .question_list h1::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 表格样式 */
+        .container .question_list table {
+            width: 100%;
+            font-size: 16px;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .question_list table th {
+            height: 50px;
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .container .question_list table .item {
+            height: 50px;
+            font-size: 16px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f0f7ff;
+            transition: all 0.2s ease;
+        }
+
+        .container .question_list table .item a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .container .question_list table .item a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+            font-size: 17px;
+        }
+
+        .item.star {
+            color: #e67e22;
+            font-weight: 600;
+        }
+
+        /* 页脚 */
+        .container .footer {
+            width: 100%;
+            height: 60px;
+            text-align: center;
+            line-height: 60px;
+            color: #999;
+            background-color: white;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container .navbar a {
+                width: 70px;
+                font-size: 14px;
+            }
+
+            .navbar a span {
+                display: none;
+            }
+
+            .navbar a i {
+                margin-right: 0;
+            }
+
+            .container .question_list {
+                width: 95%;
+                padding-top: 70px;
+            }
+
+            .question_list table {
+                font-size: 14px;
+            }
+
+            .container .question_list table .item {
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <a href="/"><i class="fa-solid fa-house"></i> <span>首页</span></a>
+            <a href="/question_list"><i class="fa-solid fa-code"></i> <span>题库</span></a>
+            <a href="#"><i class="fa-solid fa-trophy"></i> <span>竞赛</span></a>
+            <a href="#"><i class="fa-solid fa-comments"></i> <span>讨论</span></a>
+            <a href="#"><i class="fa-solid fa-briefcase"></i> <span>求职</span></a>
+            <a class="login" href="#"><i class="fa-solid fa-user"></i> <span>登录</span></a>
+        </div>
+
+        <div class="question_list">
+            <h1>OnlineJudge题目列表</h1>
+            <table>
+                <tr>
+                    <th class="item">编号</th>
+                    <th class="item">标题</th>
+                    <th class="item">难度</th>
+                </tr>
+                {{#question_list}}
+                <tr>
+                    <td class="item">{{number}}</td>
+                    <td class="item"><a href="/question/{{number}}">{{name}}</a></td>
+                    <td class="item star">{{star}}</td>
+                </tr>
+                {{/question_list}}
+            </table>
+        </div>
+
+        <div class="footer">
+            <h4>@F_y | 个人在线OJ平台</h4>
+        </div>
+    </div>
+</body>
+</html>

@@ -6,7 +6,6 @@
 #include <fstream>
 #include <cassert>
 
-
 #include "../comm/log.hpp"
 #include "../comm/util.hpp"
 
@@ -32,11 +31,7 @@ namespace ns_model
 
     class Model
     {
-    public:
-        Model()
-        {
-            assert(LoadAllQuestion(questions_list));
-        };
+    private:
         bool LoadAllQuestion(const std::string &question_list)
         {
             std::ifstream in(question_list);
@@ -75,6 +70,12 @@ namespace ns_model
 
             return true;
         }
+
+    public:
+        Model()
+        {
+            assert(LoadAllQuestion(questions_list));
+        };
         bool GetAllQuestion(std::vector<Question> *out)
         {
             if (_questions.empty())

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 #include <fstream>
 #include <unistd.h>
 #include <sys/types.h>
@@ -125,7 +126,7 @@ namespace ns_util
     public:
         static void SpiltString(const std::string &str, std::vector<std::string>* tokens, const std::string &sep)
         {
-            boost::split((*tokens),str,boost::is_any_of(" "),boost::algorithm::token_compress_on);
+            boost::split((*tokens),str,boost::is_any_of(sep),boost::algorithm::token_compress_on);
         }
     };
 

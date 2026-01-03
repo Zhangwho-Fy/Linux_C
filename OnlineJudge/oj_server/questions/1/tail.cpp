@@ -21,11 +21,11 @@ void Test2()
     bool ret=Solution().isPalindrome(-19);
     if(!ret)
     {
-        std::cout<<"通过用例1"<<std::endl;
+        std::cout<<"通过用例2"<<std::endl;
     }
     else
     {
-        std::cout<<"未通过用例1："<<-19<<std::endl;
+        std::cout<<"未通过用例2："<<-19<<std::endl;
     }
 }
 
