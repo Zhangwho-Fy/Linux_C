@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <jsoncpp/json/json.h>
 
-#include "oj_model.hpp"
+#include "oj_model2.hpp"
 #include "oj_view.hpp"
 
 namespace ns_control
@@ -234,7 +234,7 @@ namespace ns_control
             std::string compile_string;
             compile_value["input"] = in_value["input"].asString();
             // 别忘了加上测试用例
-            compile_value["code"] = in_value["code"].asString() + q.tail;
+            compile_value["code"] = in_value["code"].asString() + "\n"+q.tail;
             compile_value["cpu_limit"] = q.cpu_limit;
             compile_value["mem_limit"] = q.mem_limit;
             compile_string = writer.write(compile_value);

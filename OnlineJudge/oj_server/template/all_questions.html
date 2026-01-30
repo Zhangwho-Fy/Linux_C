@@ -136,9 +136,25 @@
             font-size: 17px;
         }
 
+        /* LeetCode难度颜色 - 使用中文类名 */
         .item.star {
-            color: #e67e22;
             font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* 简单 - 绿色 (LeetCode Easy color) */
+        .item.star.简单 {
+            color: #00b8a3;
+        }
+
+        /* 中等 - 橙色 (LeetCode Medium color) */
+        .item.star.中等 {
+            color: #ffc01e;
+        }
+
+        /* 困难 - 红色 (LeetCode Hard color) */
+        .item.star.困难 {
+            color: #ff375f;
         }
 
         /* 页脚 */
@@ -202,13 +218,15 @@
                     <th class="item">标题</th>
                     <th class="item">难度</th>
                 </tr>
+                实际后端模板代码应该是这样的：
                 {{#question_list}}
                 <tr>
                     <td class="item">{{number}}</td>
                     <td class="item"><a href="/question/{{number}}">{{name}}</a></td>
-                    <td class="item star">{{star}}</td>
+                    <td class="item star {{star}}">{{star}}</td>
                 </tr>
                 {{/question_list}}
+               
             </table>
         </div>
 
